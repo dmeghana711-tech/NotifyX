@@ -1,0 +1,57 @@
+
+{% extends "base.html" %}
+
+{% block title %}Analytics | NotifyX{% endblock %}
+{% block page_heading %}Analytics{% endblock %}
+{% block page_subtitle %}Understand notification delivery performance.{% endblock %}
+
+{% block content %}
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <p>Total Notifications</p>
+        <h2>{{ stats.total }}</h2>
+    </div>
+    <div class="stat-card">
+        <p>Successfully Sent</p>
+        <h2>{{ stats.sent }}</h2>
+    </div>
+    <div class="stat-card">
+        <p>Failed</p>
+        <h2>{{ stats.failed }}</h2>
+    </div>
+    <div class="stat-card">
+        <p>Pending Queue</p>
+        <h2>{{ stats.queued }}</h2>
+    </div>
+</div>
+
+<div class="content-grid">
+    <div class="panel">
+        <h3>Priority Distribution</h3>
+        {% for priority, count in priority_stats.items() %}
+        <div class="analytics-row">
+            <span>{{ priority }}</span>
+            <strong>{{ count }}</strong>
+            <div class="progress-track">
+                <div class="progress-fill"
+                     style="width: {{ (count / stats.total * 100) if stats.total else 0 }}%">
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="panel">
+        <h3>Delivery Performance</h3>
+        {% set success_rate = (stats.sent / stats.total * 100) if stats.total else 0 %}
+        <div class="success-number">{{ "%.1f"|format(success_rate) }}%</div>
+        <p>Successful publishing rate</p>
+        <div class="progress-track large-track">
+            <div class="progress-fill" style="width: {{ success_rate }}%"></div>
+        </div>
+        <p class="page-note">Calculated using currently recorded DynamoDB statuses.</p>
+    </div>
+</div>
+
+{% endblock %}

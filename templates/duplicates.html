@@ -1,0 +1,52 @@
+
+{% extends "base.html" %}
+
+{% block title %}Duplicate Alerts | NotifyX{% endblock %}
+{% block page_heading %}Duplicate Alerts{% endblock %}
+{% block page_subtitle %}Review duplicate requests blocked by the deduplication service.{% endblock %}
+
+{% block content %}
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-icon amber-icon">⊗</div>
+        <p>Recorded Duplicate Alerts</p>
+        <h2>{{ duplicate_count }}</h2>
+        <small>Duplicate events logged</small>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon green-icon">✓</div>
+        <p>Suppression Window</p>
+        <h2>5 min</h2>
+        <small>Configured deduplication window</small>
+    </div>
+</div>
+
+<div class="panel">
+    <h3>Duplicate Request History</h3>
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>NOTIFICATION ID</th>
+                    <th>REASON</th>
+                    <th>RESULT</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in duplicates %}
+                <tr>
+                    <td>{{ item.notificationId }}</td>
+                    <td>{{ item.reason }}</td>
+                    <td><span class="badge failed">BLOCKED</span></td>
+                </tr>
+                {% else %}
+                <tr><td colspan="3">No duplicate events have been logged yet.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+
+{% endblock %}

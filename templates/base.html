@@ -1,0 +1,175 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}NotifyX{% endblock %}</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">N</div>
+
+            <div class="brand-text">
+                <h2>Notify<span>X</span></h2>
+                <small>Cloud Notification Platform</small>
+            </div>
+        </div>
+
+        <p class="menu-label">MAIN MENU</p>
+
+        <nav class="navigation">
+
+            <a href="{{ url_for('home') }}"
+               class="nav-item {% if active_page == 'dashboard' %}active{% endif %}">
+                <span class="nav-icon">▦</span>
+                <span>Overview</span>
+            </a>
+
+            <a href="{{ url_for('send_page') }}"
+               class="nav-item {% if active_page == 'send' %}active{% endif %}">
+                <span class="nav-icon">✉</span>
+                <span>Send Notification</span>
+            </a>
+
+            <a href="{{ url_for('history_page') }}"
+               class="nav-item {% if active_page == 'history' %}active{% endif %}">
+                <span class="nav-icon">◷</span>
+                <span>Notification History</span>
+            </a>
+
+            <a href="{{ url_for('queues_page') }}"
+               class="nav-item {% if active_page == 'queues' %}active{% endif %}">
+                <span class="nav-icon">⇅</span>
+                <span>Priority Queue</span>
+            </a>
+
+            <a href="{{ url_for('duplicates_page') }}"
+               class="nav-item {% if active_page == 'duplicates' %}active{% endif %}">
+                <span class="nav-icon">⊗</span>
+                <span>Duplicate Alerts</span>
+            </a>
+
+            <a href="{{ url_for('tracking_page') }}"
+               class="nav-item {% if active_page == 'tracking' %}active{% endif %}">
+                <span class="nav-icon">◉</span>
+                <span>Delivery Tracking</span>
+            </a>
+
+            <a href="{{ url_for('analytics_page') }}"
+               class="nav-item {% if active_page == 'analytics' %}active{% endif %}">
+                <span class="nav-icon">▥</span>
+                <span>Analytics</span>
+            </a>
+
+            <p class="menu-label settings-label">PREFERENCES</p>
+
+            <a href="{{ url_for('settings_page') }}"
+               class="nav-item {% if active_page == 'settings' %}active{% endif %}">
+                <span class="nav-icon">⚙</span>
+                <span>Settings</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="connection">
+                <span class="online-dot"></span>
+                AWS Services Connected
+            </div>
+            <small>NotifyX Version 1.0</small>
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div class="heading-area">
+                <p class="breadcrumb">WORKSPACE / NOTIFYX</p>
+
+                <h1>
+                    {% block page_heading %}Overview{% endblock %}
+                </h1>
+
+                <p class="page-subtitle">
+                    {% block page_subtitle %}
+                    Monitor and manage your notifications
+                    {% endblock %}
+                </p>
+            </div>
+
+            <div class="topbar-right">
+
+                <button class="theme-button" id="themeToggle"
+                        type="button" title="Toggle theme">
+                    ☾
+                </button>
+
+                <div class="system-status">
+                    <span class="online-dot"></span>
+                    System Online
+                </div>
+
+                <div class="admin-profile">
+                    <div class="avatar">A</div>
+                    <span>Admin</span>
+                </div>
+
+                <button class="mobile-menu" id="mobileMenu"
+                        type="button" aria-label="Toggle navigation">
+                    ☰
+                </button>
+
+            </div>
+
+        </header>
+
+        <!-- FLASH MESSAGES -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert {{ category }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <!-- INDIVIDUAL PAGE CONTENT -->
+        <section class="page-content">
+            {% block content %}{% endblock %}
+        </section>
+
+        <footer class="footer">
+            NotifyX © 2026 | Priority-Aware Multi-Channel Notification System
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+{% block extra_js %}{% endblock %}
+
+</body>
+</html>

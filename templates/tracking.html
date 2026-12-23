@@ -1,0 +1,51 @@
+
+{% extends "base.html" %}
+
+{% block title %}Delivery Tracking | NotifyX{% endblock %}
+{% block page_heading %}Delivery Tracking{% endblock %}
+{% block page_subtitle %}Track notification publishing and processing status.{% endblock %}
+
+{% block content %}
+
+<div class="panel">
+    <h3>Notification Delivery Records</h3>
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>NOTIFICATION ID</th>
+                    <th>STATUS</th>
+                    <th>RETRIES</th>
+                    <th>CREATED AT</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for n in notifications %}
+                <tr>
+                    <td>{{ n.notificationId }}</td>
+                    <td><span class="badge {{ n.get('status', '')|lower }}">{{ n.get('status', '-') }}</span></td>
+                    <td>{{ n.get('retryCount', 0) }}</td>
+                    <td>{{ n.get('createdAt', '-') }}</td>
+                </tr>
+                {% else %}
+                <tr><td colspan="4">No delivery records available.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="panel">
+    <h3>Delivery Lifecycle</h3>
+    <div class="lifecycle">
+        <div><span>1</span><strong>Received</strong></div>
+        <div><span>2</span><strong>Validated</strong></div>
+        <div><span>3</span><strong>Queued</strong></div>
+        <div><span>4</span><strong>Published</strong></div>
+        <div><span>5</span><strong>Tracked</strong></div>
+    </div>
+    <p class="page-note">The lifecycle illustrates the intended workflow; individual stage timestamps are not currently stored.</p>
+</div>
+
+{% endblock %}

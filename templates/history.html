@@ -1,0 +1,64 @@
+
+{% extends "base.html" %}
+
+{% block title %}History | NotifyX{% endblock %}
+{% block page_heading %}Notification History{% endblock %}
+{% block page_subtitle %}Search and review all notification records.{% endblock %}
+
+{% block content %}
+
+<div class="panel">
+    <div class="panel-heading">
+        <h3>All Notifications</h3>
+        <input type="search" id="historySearch"
+               placeholder="Search notification ID..."
+               class="search-input">
+    </div>
+
+    <div class="filter-row">
+        <select id="statusFilter">
+            <option value="">All Statuses</option>
+            <option value="SENT">Sent</option>
+            <option value="FAILED">Failed</option>
+            <option value="QUEUED">Queued</option>
+            <option value="RECEIVED">Received</option>
+        </select>
+        <select id="priorityFilter">
+            <option value="">All Priorities</option>
+            <option value="HIGH">High</option>
+            <option value="MEDIUM">Medium</option>
+            <option value="LOW">Low</option>
+        </select>
+    </div>
+
+    <div class="table-wrapper">
+        <table id="historyTable">
+            <thead>
+                <tr>
+                    <th>NOTIFICATION ID</th>
+                    <th>PRIORITY</th>
+                    <th>CATEGORY</th>
+                    <th>STATUS</th>
+                    <th>RETRIES</th>
+                    <th>CREATED</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for n in notifications %}
+                <tr>
+                    <td>{{ n.notificationId }}</td>
+                    <td>{{ n.get('priority', '-') }}</td>
+                    <td>{{ n.get('eventCategory', '-') }}</td>
+                    <td><span class="badge {{ n.get('status', '')|lower }}">{{ n.get('status', '-') }}</span></td>
+                    <td>{{ n.get('retryCount', 0) }}</td>
+                    <td>{{ n.get('createdAt', '-') }}</td>
+                </tr>
+                {% else %}
+                <tr><td colspan="6">No notification records found.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,57 @@
+
+{% extends "base.html" %}
+
+{% block title %}Priority Queues | NotifyX{% endblock %}
+{% block page_heading %}Priority Queue{% endblock %}
+{% block page_subtitle %}Monitor notifications waiting in each priority category.{% endblock %}
+
+{% block content %}
+
+<div class="stats-grid queue-grid">
+    <div class="stat-card">
+        <div class="stat-icon red-icon">!</div>
+        <p>High Priority</p>
+        <h2>{{ queues.HIGH|length }}</h2>
+        <small>HighPriorityQueue</small>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon amber-icon">◷</div>
+        <p>Medium Priority</p>
+        <h2>{{ queues.MEDIUM|length }}</h2>
+        <small>MediumPriorityQueue</small>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon green-icon">↓</div>
+        <p>Low Priority</p>
+        <h2>{{ queues.LOW|length }}</h2>
+        <small>LowPriorityQueue</small>
+    </div>
+</div>
+
+{% for priority, items in queues.items() %}
+<div class="panel">
+    <h3>{{ priority }} Priority Queue</h3>
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr><th>NOTIFICATION ID</th><th>STATUS</th><th>RETRIES</th></tr>
+            </thead>
+            <tbody>
+                {% for n in items %}
+                <tr>
+                    <td>{{ n.notificationId }}</td>
+                    <td><span class="badge queued">{{ n.status }}</span></td>
+                    <td>{{ n.get('retryCount', 0) }}</td>
+                </tr>
+                {% else %}
+                <tr><td colspan="3">No queued {{ priority }} notifications.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endfor %}
+
+<p class="page-note">These counts are based on QUEUED records in DynamoDB. They are not direct live SQS queue-depth measurements.</p>
+
+{% endblock %}

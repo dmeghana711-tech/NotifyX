@@ -1,0 +1,61 @@
+
+{% extends "base.html" %}
+
+{% block title %}Settings | NotifyX{% endblock %}
+{% block page_heading %}Settings{% endblock %}
+{% block page_subtitle %}Manage your NotifyX interface preferences.{% endblock %}
+
+{% block content %}
+
+<div class="panel">
+    <h3>Appearance</h3>
+
+    <div class="setting-row">
+        <div>
+            <strong>Dark / Light Theme</strong>
+            <p>Change the appearance of your dashboard.</p>
+        </div>
+        <button class="btn-primary" id="settingsThemeToggle"
+                type="button">Toggle Theme</button>
+    </div>
+</div>
+
+<div class="panel">
+    <h3>Application Information</h3>
+
+    <div class="setting-row">
+        <div>
+            <strong>Application Name</strong>
+            <p>NotifyX</p>
+        </div>
+    </div>
+
+    <div class="setting-row">
+        <div>
+            <strong>Cloud Provider</strong>
+            <p>Amazon Web Services (AWS)</p>
+        </div>
+    </div>
+
+    <div class="setting-row">
+        <div>
+            <strong>Database</strong>
+            <p>Amazon DynamoDB – NotificationRecords</p>
+        </div>
+    </div>
+
+    <div class="setting-row">
+        <div>
+            <strong>Messaging Services</strong>
+            <p>Amazon SQS and Amazon SNS</p>
+        </div>
+    </div>
+</div>
+
+<div class="panel">
+    <h3>Deduplication Configuration</h3>
+    <p>Current deduplication window: <strong>300 seconds (5 minutes)</strong></p>
+    <p class="page-note">This value is currently configured in the Python backend. Change it there to modify the actual behavior.</p>
+</div>
+
+{% endblock %}

@@ -1,0 +1,708 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NotifyX | Notification Dashboard</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #f4f6fb;
+    color: #202943;
+}
+
+.layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 245px;
+    background: #111b36;
+    color: white;
+    padding: 30px 20px;
+    position: fixed;
+    height: 100vh;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: 800;
+    margin-bottom: 45px;
+}
+
+.logo span {
+    color: #6d8cff;
+}
+
+.menu-title {
+    color: #8994b1;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    margin-bottom: 18px;
+}
+
+.menu-item {
+    display: block;
+    text-decoration: none;
+    padding: 14px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    color: #dce3f5;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.menu-item:hover,
+.menu-item.active {
+    background: #293b70;
+    color: white;
+}
+
+.sidebar-bottom {
+    position: absolute;
+    bottom: 30px;
+    color: #9ba6c3;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* MAIN */
+
+.main {
+    margin-left: 245px;
+    flex: 1;
+    padding: 35px;
+    min-width: 0;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    gap: 15px;
+}
+
+.topbar h2 {
+    font-size: 23px;
+}
+
+.profile {
+    background: white;
+    padding: 11px 18px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* HERO */
+
+.hero {
+    background: linear-gradient(120deg, #3457d5, #7657db);
+    padding: 35px;
+    border-radius: 18px;
+    color: white;
+    margin-bottom: 28px;
+}
+
+.hero h1 {
+    font-size: 28px;
+    margin-bottom: 12px;
+}
+
+.hero p {
+    font-size: 14px;
+    line-height: 1.7;
+    opacity: 0.9;
+}
+
+/* STATS */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.stat-card {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(20,35,70,0.04);
+}
+
+.stat-card p {
+    color: #7e879c;
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+.stat-card h2 {
+    font-size: 30px;
+}
+
+.blue { color: #4263eb; }
+.green { color: #16a36a; }
+.red { color: #e04b58; }
+
+/* PANELS */
+
+.panel {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 15px rgba(20,35,70,0.04);
+    scroll-margin-top: 25px;
+}
+
+.panel h3 {
+    font-size: 18px;
+    margin-bottom: 22px;
+}
+
+.section-heading {
+    margin: 35px 0 18px;
+    font-size: 21px;
+}
+
+/* FORM */
+
+label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #59647b;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #e0e5ef;
+    border-radius: 8px;
+    outline: none;
+    margin-bottom: 18px;
+    font-size: 13px;
+    background: white;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: #526ee8;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+button {
+    border: none;
+    padding: 14px 20px;
+    background: linear-gradient(100deg, #4164e8, #7659dc);
+    color: white;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+button:hover {
+    opacity: 0.9;
+}
+
+.submit-button {
+    width: 100%;
+}
+
+/* TABLE */
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 550px;
+}
+
+th {
+    text-align: left;
+    color: #8992a6;
+    font-size: 11px;
+    padding: 14px 10px;
+    border-bottom: 1px solid #edf0f5;
+}
+
+td {
+    padding: 16px 10px;
+    font-size: 12px;
+    border-bottom: 1px solid #f0f2f6;
+}
+
+.priority,
+.status {
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+    display: inline-block;
+}
+
+.HIGH {
+    background: #ffe8e8;
+    color: #d94343;
+}
+
+.MEDIUM {
+    background: #fff3d9;
+    color: #bd831c;
+}
+
+.LOW {
+    background: #e4f2ff;
+    color: #367ac1;
+}
+
+.SENT {
+    background: #e0f7ec;
+    color: #168657;
+}
+
+.FAILED {
+    background: #ffe6e6;
+    color: #d43c3c;
+}
+
+.QUEUED {
+    background: #e8eaff;
+    color: #555ed0;
+}
+
+.RECEIVED {
+    background: #edf0f5;
+    color: #657086;
+}
+
+.flash {
+    padding: 12px 15px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    font-size: 13px;
+}
+
+.success {
+    background: #e2f8eb;
+    color: #16804d;
+}
+
+.error {
+    background: #ffe8e8;
+    color: #c83232;
+}
+
+.empty {
+    text-align: center;
+    padding: 25px;
+    color: #8b94a7;
+}
+
+/* SETTINGS */
+
+.setting-row {
+    padding: 17px 0;
+    border-bottom: 1px solid #edf0f5;
+    font-size: 13px;
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.setting-row span:first-child {
+    color: #7e879c;
+}
+
+.setting-row span:last-child {
+    font-weight: 600;
+}
+
+/* FOOTER */
+
+.footer {
+    text-align: center;
+    padding: 20px;
+    color: #8b94a7;
+    font-size: 12px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 850px) {
+    .sidebar {
+        width: 190px;
+    }
+
+    .main {
+        margin-left: 190px;
+        padding: 20px;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 600px) {
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+    }
+
+    .sidebar-bottom {
+        display: none;
+    }
+
+    .layout {
+        display: block;
+    }
+
+    .main {
+        margin-left: 0;
+        padding: 18px;
+    }
+
+    .sidebar .logo {
+        margin-bottom: 20px;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .topbar {
+        flex-wrap: wrap;
+    }
+}
+</style>
+</head>
+
+<body>
+
+{% set sent_count = notifications | selectattr("status", "equalto", "SENT") | list | length %}
+{% set failed_count = notifications | selectattr("status", "equalto", "FAILED") | list | length %}
+{% set total_count = notifications | length %}
+
+<div class="layout">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="logo">Notify<span>X.</span></div>
+
+        <div class="menu-title">MAIN MENU</div>
+
+        <a href="#dashboard" class="menu-item active">▦ &nbsp; Dashboard</a>
+
+        <a href="#notifications" class="menu-item">✉ &nbsp; Notifications</a>
+
+        <a href="#history" class="menu-item">◷ &nbsp; Delivery History</a>
+
+        <a href="#settings" class="menu-item">⚙ &nbsp; Settings</a>
+
+        <div class="sidebar-bottom">
+            Priority Notification System<br>
+            AWS Cloud Project
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main" id="dashboard">
+
+        <div class="topbar">
+            <h2>Dashboard</h2>
+            <div class="profile">Admin Account</div>
+        </div>
+
+        <!-- HERO -->
+
+        <section class="hero">
+            <h1>Welcome to NotifyX 👋</h1>
+            <p>
+                Priority-Aware Multi-Channel Notification & Deduplication Service.
+                Manage, monitor and track your notifications in one place.
+            </p>
+        </section>
+
+        <!-- STATISTICS -->
+
+        <section class="stats">
+
+            <div class="stat-card">
+                <p>Total Notifications</p>
+                <h2 class="blue">{{ total_count }}</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Successfully Sent</p>
+                <h2 class="green">{{ sent_count }}</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Failed Notifications</p>
+                <h2 class="red">{{ failed_count }}</h2>
+            </div>
+
+        </section>
+
+        <!-- NOTIFICATION FORM -->
+
+        <h2 class="section-heading" id="notifications">
+            Notifications
+        </h2>
+
+        <div class="panel">
+
+            <h3>✉ Send New Notification</h3>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% for category, message in messages %}
+                    <div class="flash {{ category }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endwith %}
+
+            <form action="{{ url_for('send_notification') }}" method="POST">
+
+                <label>Recipient Email</label>
+
+                <input
+                    type="email"
+                    name="recipient"
+                    placeholder="example@gmail.com"
+                    required
+                >
+
+                <label>Priority Level</label>
+
+                <select name="priority" required>
+                    <option value="">Select Priority</option>
+                    <option value="HIGH">HIGH</option>
+                    <option value="MEDIUM">MEDIUM</option>
+                    <option value="LOW">LOW</option>
+                </select>
+
+                <label>Event Category</label>
+
+                <select name="eventCategory" required>
+                    <option value="GENERAL">GENERAL</option>
+                    <option value="ACADEMIC">ACADEMIC</option>
+                    <option value="PAYMENT">PAYMENT</option>
+                    <option value="ALERT">ALERT</option>
+                    <option value="REMINDER">REMINDER</option>
+                </select>
+
+                <label>Notification Message</label>
+
+                <textarea
+                    name="message"
+                    placeholder="Enter your notification message..."
+                    required
+                ></textarea>
+
+                <button type="submit" class="submit-button">
+                    Send Notification →
+                </button>
+
+            </form>
+
+        </div>
+
+        <!-- DELIVERY HISTORY -->
+
+        <h2 class="section-heading" id="history">
+            Delivery History
+        </h2>
+
+        <div class="panel">
+
+            <h3>◷ Recent Notifications</h3>
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search by Notification ID..."
+                onkeyup="searchNotifications()"
+            >
+
+            <div class="table-wrapper">
+
+                <table id="notificationTable">
+
+                    <thead>
+                        <tr>
+                            <th>NOTIFICATION ID</th>
+                            <th>PRIORITY</th>
+                            <th>CATEGORY</th>
+                            <th>STATUS</th>
+                            <th>RETRIES</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for notification in notifications %}
+
+                        <tr>
+
+                            <td>
+                                {{ notification.get("notificationId", "-") }}
+                            </td>
+
+                            <td>
+                                {% set priority = notification.get("priority", "-") %}
+                                <span class="priority {{ priority }}">
+                                    {{ priority }}
+                                </span>
+                            </td>
+
+                            <td>
+                                {{ notification.get("eventCategory", "-") }}
+                            </td>
+
+                            <td>
+                                {% set status = notification.get("status", "RECEIVED") %}
+                                <span class="status {{ status }}">
+                                    {{ status }}
+                                </span>
+                            </td>
+
+                            <td>
+                                {{ notification.get("retryCount", 0) }}
+                            </td>
+
+                        </tr>
+
+                        {% else %}
+
+                        <tr>
+                            <td colspan="5" class="empty">
+                                No notifications available.
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+        <!-- SETTINGS -->
+
+        <h2 class="section-heading" id="settings">
+            Settings
+        </h2>
+
+        <div class="panel">
+
+            <h3>⚙ System Information</h3>
+
+            <div class="setting-row">
+                <span>Application Name</span>
+                <span>NotifyX</span>
+            </div>
+
+            <div class="setting-row">
+                <span>Project</span>
+                <span>Priority Notification System</span>
+            </div>
+
+            <div class="setting-row">
+                <span>AWS Region</span>
+                <span>ap-southeast-2</span>
+            </div>
+
+            <div class="setting-row">
+                <span>Database</span>
+                <span>Amazon DynamoDB</span>
+            </div>
+
+            <div class="setting-row">
+                <span>Message Queue</span>
+                <span>Amazon SQS</span>
+            </div>
+
+            <div class="setting-row">
+                <span>Notification Service</span>
+                <span>Amazon SNS</span>
+            </div>
+
+            <div class="setting-row">
+                <span>Application Status</span>
+                <span style="color:green;">Running</span>
+            </div>
+
+        </div>
+
+        <div class="footer">
+            NotifyX © 2026 | AWS Priority Notification System
+        </div>
+
+    </main>
+
+</div>
+
+<script>
+function searchNotifications() {
+
+    let input = document.getElementById("searchInput");
+    let filter = input.value.toUpperCase();
+
+    let table = document.getElementById("notificationTable");
+    let rows = table.getElementsByTagName("tr");
+
+    for (let i = 1; i < rows.length; i++) {
+
+        let cell = rows[i].getElementsByTagName("td")[0];
+
+        if (cell) {
+            let text = cell.textContent || cell.innerText;
+
+            rows[i].style.display =
+                text.toUpperCase().includes(filter) ? "" : "none";
+        }
+    }
+}
+</script>
+
+</body>
+</html>

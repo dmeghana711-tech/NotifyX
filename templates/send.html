@@ -1,0 +1,75 @@
+
+{% extends "base.html" %}
+
+{% block title %}Send Notification | NotifyX{% endblock %}
+{% block page_heading %}Send Notification{% endblock %}
+{% block page_subtitle %}Create and submit a new priority-based notification.{% endblock %}
+
+{% block content %}
+
+<div class="content-grid send-grid">
+
+    <div class="panel">
+        <h3>✉ Notification Composer</h3>
+
+        <form action="{{ url_for('send_notification') }}" method="POST">
+
+            <div class="form-group">
+                <label>Notification ID (Optional)</label>
+                <input type="text" name="notificationId"
+                       placeholder="Example: NOTIFY-001">
+            </div>
+
+            <div class="form-group">
+                <label>Recipient Email</label>
+                <input type="email" name="recipient"
+                       placeholder="example@email.com" required>
+            </div>
+
+            <div class="form-group">
+                <label>Priority Level</label>
+                <select name="priority" required>
+                    <option value="">Select Priority</option>
+                    <option value="HIGH">HIGH</option>
+                    <option value="MEDIUM">MEDIUM</option>
+                    <option value="LOW">LOW</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Event Category</label>
+                <select name="eventCategory" required>
+                    <option value="GENERAL">GENERAL</option>
+                    <option value="ACADEMIC">ACADEMIC</option>
+                    <option value="PAYMENT">PAYMENT</option>
+                    <option value="ALERT">ALERT</option>
+                    <option value="REMINDER">REMINDER</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Notification Message</label>
+                <textarea name="message" rows="5"
+                          placeholder="Type your notification message..."
+                          required></textarea>
+            </div>
+
+            <button type="submit" class="btn-primary">
+                Send Notification →
+            </button>
+
+        </form>
+    </div>
+
+    <div class="panel info-panel">
+        <h3>How delivery works</h3>
+        <div class="step-item"><span>1</span><div><strong>Validation</strong><p>Check required notification details.</p></div></div>
+        <div class="step-item"><span>2</span><div><strong>Deduplication</strong><p>Check duplicate notification IDs.</p></div></div>
+        <div class="step-item"><span>3</span><div><strong>Priority Queue</strong><p>Route to the selected SQS queue.</p></div></div>
+        <div class="step-item"><span>4</span><div><strong>Publishing</strong><p>Worker publishes through SNS.</p></div></div>
+        <div class="step-item"><span>5</span><div><strong>Status Tracking</strong><p>Track status in DynamoDB.</p></div></div>
+    </div>
+
+</div>
+
+{% endblock %}
